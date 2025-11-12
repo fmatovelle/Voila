@@ -13,7 +13,7 @@ export default function Shop() {
   return (
     <section
       id="shop"
-      className="py-24 md:py-32 bg-gradient-to-b from-voila-white to-voila-yellow/10"
+      className="py-24 md:py-32 bg-gradient-to-b from-voila-cream to-voila-yellow/20"
       ref={ref}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -23,11 +23,11 @@ export default function Shop() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-voila-text mb-4">
-            Curated Collection
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-voila-red mb-4">
+            Our Products
           </h2>
-          <p className="text-lg text-voila-text/70 font-inter max-w-2xl mx-auto">
-            Each piece is carefully selected for its craftsmanship, beauty, and story
+          <p className="text-lg text-voila-text/70 font-display max-w-2xl mx-auto">
+            Premium treats, accessories, and experiences for your beloved pup
           </p>
         </motion.div>
 
@@ -42,29 +42,27 @@ export default function Shop() {
               className="group"
             >
               <div className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                <div className="relative aspect-[4/5] bg-gray-100 overflow-hidden">
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-voila-yellow/20 to-voila-red/20">
-                    <span className="text-4xl font-playfair text-voila-text/20">
-                      VOILÀ
-                    </span>
+                <div className="relative aspect-[4/5] bg-gradient-to-br from-voila-yellow/30 to-voila-orange/30 overflow-hidden">
+                  <div className="w-full h-full flex items-center justify-center">
+                    <span className="text-6xl">🦴</span>
                   </div>
                   <div className="absolute inset-0 bg-voila-text/0 group-hover:bg-voila-text/10 transition-colors duration-300" />
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-playfair font-semibold text-voila-text mb-2">
+                  <h3 className="text-xl font-display font-bold text-voila-text mb-2">
                     {product.name}
                   </h3>
-                  <p className="text-voila-text/70 font-inter text-sm mb-4">
+                  <p className="text-voila-text/70 font-display text-sm mb-4">
                     {product.description}
                   </p>
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-playfair font-bold text-voila-red">
+                    <span className="text-2xl font-display font-bold text-voila-red">
                       {product.price}
                     </span>
                     <motion.a
                       href={product.shopifyUrl}
-                      className="flex items-center gap-2 text-voila-text hover:text-voila-red transition-colors duration-300 font-inter text-sm"
+                      className="flex items-center gap-2 text-voila-text hover:text-voila-red transition-colors duration-300 font-display text-sm"
                       whileHover={{ x: 5 }}
                     >
                       View <ExternalLink className="w-4 h-4" />
@@ -82,12 +80,8 @@ export default function Shop() {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="text-center mt-16"
         >
-          
-          <a
-            href="#"
-            className="inline-block px-8 py-4 bg-voila-text text-white font-inter rounded-full hover:bg-voila-text/90 transition-colors duration-300"
-          >
-            View Full Collection on Shopify
+          <a href="#" className="inline-block px-8 py-4 bg-voila-red text-white font-display font-semibold rounded-full hover:bg-voila-red/90 transition-colors duration-300">
+            View Full Collection
           </a>
         </motion.div>
       </div>

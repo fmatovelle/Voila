@@ -34,7 +34,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 md:py-32 bg-voila-white"
+      className="py-24 md:py-32 bg-voila-cream"
       ref={ref}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,11 +44,11 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-voila-text mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-voila-red mb-4">
             Get in Touch
           </h2>
-          <p className="text-lg text-voila-text/70 font-inter max-w-2xl mx-auto">
-            Have a question or want to collaborate? We'd love to hear from you
+          <p className="text-lg text-voila-text/70 font-display max-w-2xl mx-auto">
+            Have questions? Want to visit? We'd love to hear from you!
           </p>
         </motion.div>
 
@@ -62,7 +62,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-inter font-medium text-voila-text mb-2"
+                  className="block text-sm font-display font-semibold text-voila-text mb-2"
                 >
                   Name
                 </label>
@@ -73,7 +73,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300"
+                  className="w-full px-4 py-3 border border-voila-yellow/30 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300"
                   placeholder="Your name"
                 />
               </div>
@@ -81,7 +81,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-inter font-medium text-voila-text mb-2"
+                  className="block text-sm font-display font-semibold text-voila-text mb-2"
                 >
                   Email
                 </label>
@@ -92,7 +92,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300"
+                  className="w-full px-4 py-3 border border-voila-yellow/30 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300"
                   placeholder="your.email@example.com"
                 />
               </div>
@@ -100,7 +100,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-inter font-medium text-voila-text mb-2"
+                  className="block text-sm font-display font-semibold text-voila-text mb-2"
                 >
                   Message
                 </label>
@@ -111,8 +111,8 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300 resize-none"
-                  placeholder="Tell us what you're thinking..."
+                  className="w-full px-4 py-3 border border-voila-yellow/30 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300 resize-none"
+                  placeholder="Tell us about your pup..."
                 />
               </div>
 
@@ -120,7 +120,7 @@ export default function Contact() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full px-6 py-4 bg-voila-red text-white font-inter rounded-full hover:bg-voila-red/90 transition-colors duration-300 flex items-center justify-center gap-2"
+                className="w-full px-6 py-4 bg-voila-red text-white font-display font-semibold rounded-full hover:bg-voila-red/90 transition-colors duration-300 flex items-center justify-center gap-2"
               >
                 Send Message <Send className="w-5 h-5" />
               </motion.button>
@@ -133,18 +133,18 @@ export default function Contact() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="space-y-8"
           >
-            <div className="bg-gradient-to-br from-voila-yellow/20 to-voila-red/10 rounded-2xl p-8 space-y-6">
+            <div className="bg-gradient-to-br from-voila-yellow/20 to-voila-orange/10 rounded-2xl p-8 space-y-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-voila-yellow rounded-full flex items-center justify-center flex-shrink-0">
                   <Mail className="w-6 h-6 text-voila-text" />
                 </div>
                 <div>
-                  <h3 className="font-playfair font-semibold text-voila-text mb-1">
+                  <h3 className="font-display font-bold text-voila-text mb-1">
                     Email
                   </h3>
                   
                   <a href={`mailto:${siteData.brand.email}`}
-                    className="text-voila-text/70 hover:text-voila-red transition-colors duration-300 font-inter"
+                    className="text-voila-text/70 hover:text-voila-red transition-colors duration-300 font-display"
                   >
                     {siteData.brand.email}
                   </a>
@@ -156,12 +156,12 @@ export default function Contact() {
                   <Phone className="w-6 h-6 text-voila-text" />
                 </div>
                 <div>
-                  <h3 className="font-playfair font-semibold text-voila-text mb-1">
+                  <h3 className="font-display font-bold text-voila-text mb-1">
                     Phone
                   </h3>
                   
                   <a href={`tel:${siteData.brand.phone}`}
-                    className="text-voila-text/70 hover:text-voila-red transition-colors duration-300 font-inter"
+                    className="text-voila-text/70 hover:text-voila-red transition-colors duration-300 font-display"
                   >
                     {siteData.brand.phone}
                   </a>
@@ -173,21 +173,21 @@ export default function Contact() {
                   <MapPin className="w-6 h-6 text-voila-text" />
                 </div>
                 <div>
-                  <h3 className="font-playfair font-semibold text-voila-text mb-1">
+                  <h3 className="font-display font-bold text-voila-text mb-1">
                     Location
                   </h3>
-                  <p className="text-voila-text/70 font-inter">
+                  <p className="text-voila-text/70 font-display">
                     {siteData.brand.location}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="aspect-video rounded-2xl bg-gradient-to-br from-voila-yellow/30 to-voila-red/30 flex items-center justify-center">
+            <div className="aspect-video rounded-2xl bg-gradient-to-br from-voila-yellow/40 to-voila-orange/40 flex items-center justify-center shadow-lg">
               <div className="text-center">
-                <MapPin className="w-12 h-12 text-voila-text/30 mx-auto mb-2" />
-                <p className="text-voila-text/50 font-inter text-sm">
-                  Map integration placeholder
+                <MapPin className="w-16 h-16 text-voila-red/40 mx-auto mb-2" />
+                <p className="text-voila-text/50 font-display text-sm font-semibold">
+                  Visit us in Barcelona
                 </p>
               </div>
             </div>

@@ -8,7 +8,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-voila-text text-white py-12">
+    <footer className="bg-voila-red text-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center space-y-8">
           <motion.div
@@ -17,10 +17,10 @@ export default function Footer() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <h3 className="text-2xl font-playfair font-bold mb-2">
+            <h3 className="text-2xl font-display font-bold mb-2">
               {siteData.brand.name}
             </h3>
-            <p className="text-white/70 font-inter italic">
+            <p className="text-white/80 font-display">
               {siteData.brand.tagline}
             </p>
           </motion.div>
@@ -64,11 +64,11 @@ export default function Footer() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-center space-y-2"
           >
-            <p className="text-white/70 font-inter text-sm flex items-center justify-center gap-2">
+            <p className="text-white/70 font-display text-sm flex items-center justify-center gap-2">
               © {currentYear} {siteData.brand.name}. All rights reserved.
             </p>
-            <p className="text-white/50 font-inter text-xs flex items-center justify-center gap-1">
-              Crafted with <Heart className="w-3 h-3 text-voila-red fill-voila-red" /> in Barcelona
+            <p className="text-white/50 font-display text-xs flex items-center justify-center gap-1">
+              Made with <Heart className="w-3 h-3 text-voila-yellow fill-voila-yellow" /> for dog lovers in Barcelona
             </p>
           </motion.div>
         </div>

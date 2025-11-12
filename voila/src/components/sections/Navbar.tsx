@@ -30,7 +30,7 @@ export default function Navbar() {
     <motion.nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm"
+          ? "bg-voila-cream/95 backdrop-blur-md shadow-sm"
           : "bg-transparent"
       }`}
       initial={{ y: -100 }}
@@ -41,7 +41,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-20">
           <motion.a
             href="#home"
-            className="text-2xl font-playfair font-bold text-voila-text"
+            className="text-2xl font-display font-bold text-voila-red"
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 400 }}
           >
@@ -53,7 +53,7 @@ export default function Navbar() {
               <motion.a
                 key={item.name}
                 href={item.href}
-                className="text-voila-text hover:text-voila-red transition-colors duration-300 font-inter text-sm tracking-wide"
+                className="text-voila-text hover:text-voila-red transition-colors duration-300 font-display text-sm tracking-wide font-medium"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
@@ -77,7 +77,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            className="md:hidden bg-white border-t border-gray-100"
+            className="md:hidden bg-voila-cream border-t border-voila-yellow/30"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -88,7 +88,7 @@ export default function Navbar() {
                 <motion.a
                   key={item.name}
                   href={item.href}
-                  className="block text-voila-text hover:text-voila-red transition-colors duration-300 font-inter text-lg"
+                  className="block text-voila-text hover:text-voila-red transition-colors duration-300 font-display text-lg"
                   onClick={() => setIsMobileMenuOpen(false)}
                   whileHover={{ x: 10 }}
                 >

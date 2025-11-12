@@ -1,10 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #1c1c1c;
+@theme {
+  --color-voila-red: #A40000;
+  --color-voila-yellow: #FDC441;
+  --color-voila-cream: #F5EAE0;
+  --color-voila-orange: #EF852F;
+  --color-voila-text: #1C1C1C;
+  
+  --font-family-display: "Red Hat Display", sans-serif;
 }
 
 * {
@@ -12,11 +15,12 @@
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-inter), sans-serif;
+  color: var(--color-voila-text);
+  background: var(--color-voila-cream);
+  font-family: var(--font-family-display);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-playfair), serif;
+  font-family: var(--font-family-display);
+  font-weight: 700;
 }

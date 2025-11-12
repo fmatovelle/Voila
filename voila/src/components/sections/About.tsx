@@ -10,7 +10,7 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" className="py-24 md:py-32 bg-voila-white" ref={ref}>
+    <section id="about" className="py-24 md:py-32 bg-voila-cream" ref={ref}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -18,7 +18,7 @@ export default function About() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-voila-text mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-voila-red mb-6">
             {siteData.about.title}
           </h2>
         </motion.div>
@@ -31,7 +31,7 @@ export default function About() {
                 initial={{ opacity: 0, x: -50 }}
                 animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
                 transition={{ delay: index * 0.2 + 0.3, duration: 0.8 }}
-                className="text-lg text-voila-text/80 font-inter leading-relaxed"
+                className="text-lg text-voila-text/80 font-display leading-relaxed"
               >
                 {paragraph}
               </motion.p>
@@ -44,16 +44,14 @@ export default function About() {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="relative"
           >
-            <div className="aspect-square rounded-2xl bg-gradient-to-br from-voila-yellow/30 to-voila-red/30 overflow-hidden">
+            <div className="aspect-square rounded-2xl bg-gradient-to-br from-voila-yellow/40 to-voila-orange/40 overflow-hidden shadow-2xl">
               <div className="w-full h-full flex items-center justify-center">
-                <span className="text-6xl font-playfair text-voila-text/20">
-                  VOILÀ
-                </span>
+                <span className="text-8xl">🐕</span>
               </div>
             </div>
             
             <motion.div
-              className="absolute -bottom-6 -right-6 w-32 h-32 bg-voila-yellow rounded-full -z-10"
+              className="absolute -bottom-6 -right-6 w-32 h-32 bg-voila-red rounded-full -z-10"
               animate={{ y: [0, -20, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             />
