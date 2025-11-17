@@ -7,6 +7,7 @@ export const siteData = {
     phone: "+34 932 721 797",
     instagram: "https://www.instagram.com/voilaconceptstore",
     linkedin: "https://www.linkedin.com/company/voila-concept-s-l/",
+    shopUrl: "https://www.instagram.com/voilaconceptstore",
   },
   
   about: {

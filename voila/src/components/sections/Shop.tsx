@@ -80,7 +80,12 @@ export default function Shop() {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="text-center mt-16"
         >
-          <a href="#" className="inline-block px-8 py-4 bg-voila-red text-white font-display font-semibold rounded-full hover:bg-voila-red/90 transition-colors duration-300">
+          <a
+            href={siteData.brand.shopUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-4 bg-voila-red text-white font-display font-semibold rounded-full hover:bg-voila-red/90 transition-colors duration-300"
+          >
             View Full Collection
           </a>
         </motion.div>
