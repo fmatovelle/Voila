@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
 import { siteData } from "@/data/siteData";
 
 export default function Contact() {
@@ -14,21 +14,104 @@ export default function Contact() {
     email: "",
     message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: "success" | "error" | null;
+    message: string;
+  }>({ type: null, message: "" });
+  const [errors, setErrors] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validateForm = () => {
+    const newErrors = {
+      name: "",
+      email: "",
+      message: "",
+    };
+    let isValid = true;
+
+    if (formData.name.trim().length < 2) {
+      newErrors.name = "Name must be at least 2 characters";
+      isValid = false;
+    }
+
+    if (!validateEmail(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+      isValid = false;
+    }
+
+    if (formData.message.trim().length < 10) {
+      newErrors.message = "Message must be at least 10 characters";
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    alert("Thank you for your message! We'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
+    setSubmitStatus({ type: null, message: "" });
+
+    if (!validateForm()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // TODO: Replace with actual email service (Formspree, SendGrid, etc.)
+      // Example with Formspree:
+      // const response = await fetch(`https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_ID}`, {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(formData),
+      // });
+
+      // Simulate API call
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
+      console.log("Form submitted:", formData);
+      setSubmitStatus({
+        type: "success",
+        message: "Thank you for your message! We'll get back to you soon.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+      setErrors({ name: "", email: "", message: "" });
+    } catch (error) {
+      setSubmitStatus({
+        type: "error",
+        message: "Oops! Something went wrong. Please try again or email us directly.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    const { name, value } = e.target;
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
+
+    // Clear error when user starts typing
+    if (errors[name as keyof typeof errors]) {
+      setErrors({
+        ...errors,
+        [name]: "",
+      });
+    }
   };
 
   return (
@@ -59,6 +142,33 @@ export default function Contact() {
             transition={{ delay: 0.2, duration: 0.8 }}
           >
             <form onSubmit={handleSubmit} className="space-y-6">
+              {submitStatus.type && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`p-4 rounded-lg flex items-start gap-3 ${
+                    submitStatus.type === "success"
+                      ? "bg-green-50 border border-green-200"
+                      : "bg-red-50 border border-red-200"
+                  }`}
+                >
+                  {submitStatus.type === "success" ? (
+                    <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                  )}
+                  <p
+                    className={`text-sm font-display ${
+                      submitStatus.type === "success"
+                        ? "text-green-800"
+                        : "text-red-800"
+                    }`}
+                  >
+                    {submitStatus.message}
+                  </p>
+                </motion.div>
+              )}
+
               <div>
                 <label
                   htmlFor="name"
@@ -73,9 +183,19 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-voila-yellow/30 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300"
+                  className={`w-full px-4 py-3 border ${
+                    errors.name
+                      ? "border-red-300 focus:ring-red-500"
+                      : "border-voila-yellow/30 focus:ring-voila-yellow"
+                  } bg-white rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300`}
                   placeholder="Your name"
+                  disabled={isSubmitting}
                 />
+                {errors.name && (
+                  <p className="mt-1 text-sm text-red-600 font-display">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -92,9 +212,19 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-voila-yellow/30 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300"
+                  className={`w-full px-4 py-3 border ${
+                    errors.email
+                      ? "border-red-300 focus:ring-red-500"
+                      : "border-voila-yellow/30 focus:ring-voila-yellow"
+                  } bg-white rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300`}
                   placeholder="your.email@example.com"
+                  disabled={isSubmitting}
                 />
+                {errors.email && (
+                  <p className="mt-1 text-sm text-red-600 font-display">
+                    {errors.email}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -111,18 +241,42 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 border border-voila-yellow/30 bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-voila-yellow focus:border-transparent transition-all duration-300 resize-none"
+                  className={`w-full px-4 py-3 border ${
+                    errors.message
+                      ? "border-red-300 focus:ring-red-500"
+                      : "border-voila-yellow/30 focus:ring-voila-yellow"
+                  } bg-white rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 resize-none`}
                   placeholder="Tell us about your pup..."
+                  disabled={isSubmitting}
                 />
+                {errors.message && (
+                  <p className="mt-1 text-sm text-red-600 font-display">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <motion.button
                 type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full px-6 py-4 bg-voila-red text-white font-display font-semibold rounded-full hover:bg-voila-red/90 transition-colors duration-300 flex items-center justify-center gap-2"
+                whileHover={!isSubmitting ? { scale: 1.02 } : {}}
+                whileTap={!isSubmitting ? { scale: 0.98 } : {}}
+                disabled={isSubmitting}
+                className={`w-full px-6 py-4 ${
+                  isSubmitting
+                    ? "bg-voila-red/60 cursor-not-allowed"
+                    : "bg-voila-red hover:bg-voila-red/90"
+                } text-white font-display font-semibold rounded-full transition-colors duration-300 flex items-center justify-center gap-2`}
               >
-                Send Message <Send className="w-5 h-5" />
+                {isSubmitting ? (
+                  <>
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    Send Message <Send className="w-5 h-5" />
+                  </>
+                )}
               </motion.button>
             </form>
           </motion.div>

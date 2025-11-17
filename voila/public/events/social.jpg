@@ -1,0 +1,6 @@
+<svg width="800" height="500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#F5EAE0"/>
+  <text x="400" y="220" font-size="100" text-anchor="middle" fill="#A40000">🐕</text>
+  <text x="400" y="300" font-size="32" text-anchor="middle" fill="#A40000" font-family="Arial, sans-serif">Puppy Social Hour</text>
+  <text x="400" y="340" font-size="18" text-anchor="middle" fill="#666" font-family="Arial, sans-serif">Add your event photo</text>
+</svg>

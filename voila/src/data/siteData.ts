@@ -1,7 +1,7 @@
 export const siteData = {
   brand: {
     name: "VOILÀ Concept Store",
-    tagline: "Because your dog deserve the best!",
+    tagline: "Because your dog deserves the best!",
     location: "Barcelona, Spain",
     email: "info@voilaconcept.com",
     phone: "+34 932 721 797",

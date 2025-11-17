@@ -1,0 +1,6 @@
+<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#F5EAE0"/>
+  <text x="200" y="180" font-size="80" text-anchor="middle" fill="#FDC441">☕</text>
+  <text x="200" y="240" font-size="24" text-anchor="middle" fill="#A40000" font-family="Arial, sans-serif">Doggyccino™</text>
+  <text x="200" y="270" font-size="16" text-anchor="middle" fill="#666" font-family="Arial, sans-serif">Add your product photo</text>
+</svg>
